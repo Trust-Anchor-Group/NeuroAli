@@ -4,17 +4,18 @@ using Waher.Events;
 using Waher.Events.Files;
 using Waher.Events.Persistence;
 using Waher.Mcp.Content;
+using Waher.Mcp.Contract;
 using Waher.Mcp.Events;
 using Waher.Mcp.Files;
 using Waher.Mcp.Identity;
 using Waher.Mcp.Payments;
+using Waher.Mcp.Script;
 using Waher.Mcp.Xmpp;
 using Waher.Networking;
 using Waher.Networking.HTTP;
 using Waher.Networking.HTTP.JsonRpc;
 using Waher.Networking.HTTP.JsonRpc.Transports;
 using Waher.Networking.HTTP.Mcp;
-using Waher.Networking.HTTP.Mcp.Model;
 using Waher.Networking.Sniffers;
 using Waher.Persistence;
 using Waher.Persistence.Files;
@@ -131,14 +132,17 @@ internal class Program
 				7, BinaryPresentationMethod.Hexadecimal);
 
 			XmppMcpServer XmppMcpServer;
+			FileStorageMcpServer FileStorageMcpServer;
 			IdentityMcpServer IdentityMcpServer;
 
 			WebServer.Register(new InternetContentMcpServer("/MCP/Content", McpSniffers));
 			WebServer.Register(new EventLogMcpServer("/MCP/EventLog", McpSniffers));
-			WebServer.Register(new FileStorageMcpServer("/MCP/Files", McpFilesFolder, McpSniffers));
+			WebServer.Register(FileStorageMcpServer = new FileStorageMcpServer("/MCP/Files", McpFilesFolder, McpSniffers));
 			WebServer.Register(XmppMcpServer = new XmppMcpServer("/MCP/XMPP", McpSniffers));
 			WebServer.Register(IdentityMcpServer = new IdentityMcpServer("/MCP/Identity", XmppMcpServer, McpSniffers));
 			WebServer.Register(new PaymentsMcpServer("/MCP/Payments", XmppMcpServer, IdentityMcpServer, McpSniffers));
+			WebServer.Register(new ScriptMcpServer("/MCP/Script", McpSniffers));
+			WebServer.Register(new ContractMcpServer("/MCP/Contract", FileStorageMcpServer, IdentityMcpServer, McpSniffers));
 
 			StdioMcpServer Mcp = new (
 				WebServer.GetRegisteredResources<HttpMcpServerResource>(),

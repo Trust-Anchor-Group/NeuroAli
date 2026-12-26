@@ -42,11 +42,13 @@ The following table lists the available endpoints:
 |:----------------|:-------------------------------------------------------------------------------------------------------------------------------|
 | `/MCP`          | Main MCP endpoint, provides the same functionality as STDIO interface, and contains all available MCP functionality.           |
 | `/MCP/Content`  | Provides access to Internet Content.                                                                                           |
+| `/MCP/Contract` | Helps an MCP Client to build and upload new smart contracts, not based on earlier templates.                                   |
 | `/MCP/EventLog` | Allows the MCP client to log events, and search event logs.                                                                    |
 | `/MCP/Files`    | Provides a means for MCP clients to store and access files in local File Storage.                                              |
-| `/MCP/XMPP`     | Permits an MCP client to connect to, and interact on, the XMPP network.                                                        |
 | `/MCP/Identity` | Enables MCP clients to apply for and use digital Legal Identities and create, sign and propose smart contracts from templates. |
 | `/MCP/Payments` | Gives MCP clients capabilities to make payments.                                                                               |
+| `/MCP/Script`   | Gives MCP clients capabilities to test, validate and execute script.                                                           |
+| `/MCP/XMPP`     | Permits an MCP client to connect to, and interact on, the XMPP network.                                                        |
 
 Docker
 ---------
